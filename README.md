@@ -4,20 +4,22 @@ This project compares machine learning models that look for fraud in 284,807 car
 
 ## The result
 
-Random Forest gave the best balance. When it flagged a transaction it was right 93% of the time, and it caught 73% of the fraud.
+Random Forest gave the best balance. When it flagged a transaction it was right 89% of the time, and it caught 75% of the fraud.
 
-| Model | Precision | Recall | Main score |
+| Model | Precision | Recall | PR-AUC |
 | --- | --- | --- | --- |
-| Random Forest | 0.93 | 0.73 | PR-AUC 0.7844 |
-| LightGBM | about 0.72 | about 0.76 | ROC-AUC 0.9698 |
-| Logistic Regression (balanced) | lower | about 0.90 | not recorded |
+| Random Forest | 0.89 | 0.75 | 0.778 |
+| LightGBM | 0.72 | 0.76 | 0.756 |
+| Logistic Regression (balanced) | 0.02 | 0.90 | 0.772 |
 
 - **Precision:** of the transactions flagged as fraud, how many really were.
 - **Recall:** of all the fraud, how much was caught.
 
-All figures use the default 0.5 threshold. The right choice depends on cost: Logistic Regression misses the least fraud but raises more false alarms.
+All figures use the default 0.5 threshold. The right choice depends on cost: Logistic Regression misses the least fraud, but about 98 of every 100 transactions it flags are normal.
 
 ![Precision and recall curves](reports/figures/pr_curves.png)
+
+This chart comes from an earlier run, so its scores differ slightly from the table.
 
 ## Why accuracy is not used
 
@@ -36,7 +38,7 @@ The full work is in the [notebook](notebooks/Credit%20Card%20Fraud%20Detection.i
 
 ## Limits
 
-- The notebook was saved without its outputs, so the figures above need a new run to confirm them.
+- The table comes from a run of the notebook's code on the CSV file in December 2026. The notebook itself is saved without outputs, and scores can change slightly between library versions.
 - The data covers about two days, so it says nothing about fraud that changes over months.
 - Most columns are anonymized (`V1` to `V28`), so the model cannot explain a decision in business terms.
 - `src/train.py` uses a random split, so its scores will differ from the notebook's.
